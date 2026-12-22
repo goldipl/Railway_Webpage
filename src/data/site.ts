@@ -1,4 +1,5 @@
 export const siteName = "GoldenRails";
+export const siteTagline = "Projektujemy · Budujemy · Utrzymujemy";
 
 export const navLinks = [
   { href: "/oferta", label: "Oferta" },

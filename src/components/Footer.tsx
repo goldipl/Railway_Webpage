@@ -1,17 +1,14 @@
 import Link from "next/link";
 import { navLinks, siteName } from "@/data/site";
 import CurrentYear from "./CurrentYear";
-import TrainIcon from "./TrainIcon";
+import Logo from "./Logo";
 import styles from "./Footer.module.scss";
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
-          <TrainIcon size={22} />
-          {siteName}
-        </Link>
+        <Logo />
         <nav className={styles.links} aria-label="Stopka">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href}>

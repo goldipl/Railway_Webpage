@@ -22,15 +22,6 @@
   }
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  color: $gold;
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

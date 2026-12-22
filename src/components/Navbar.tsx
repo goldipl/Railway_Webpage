@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks, siteName } from "@/data/site";
-import TrainIcon from "./TrainIcon";
+import { navLinks } from "@/data/site";
+import Logo from "./Logo";
 import styles from "./Navbar.module.scss";
 
 export default function Navbar() {
@@ -33,12 +33,7 @@ export default function Navbar() {
   return (
     <header className={`${styles.wrap} ${scrolled ? styles.scrolled : ""}`}>
       <nav className={styles.nav} aria-label="Główna nawigacja">
-        <Link href="/" className={styles.logo}>
-          <span className={styles.logoIcon}>
-            <TrainIcon size={22} />
-          </span>
-          {siteName}
-        </Link>
+        <Logo />
 
         <button
           type="button"

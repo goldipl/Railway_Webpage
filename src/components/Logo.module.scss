@@ -1,0 +1,59 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+
+  &:hover .mark {
+    filter: drop-shadow(0 6px 18px rgba($gold, 0.55));
+    transform: scale(1.06);
+  }
+}
+
+.mark {
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 6px 16px rgba($gold, 0.3));
+  transition:
+    filter 0.4s $ease-out,
+    transform 0.5s $ease-spring;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1;
+}
+
+.name {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.035em;
+  color: $text;
+}
+
+.accent {
+  color: $gold;
+}
+
+.tagline {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $text-faint;
+}
+
+// Na wąskich telefonach podtytuł nie mieści się obok przycisku menu.
+@include down(420px) {
+  .tagline {
+    display: none;
+  }
+}
