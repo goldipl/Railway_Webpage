@@ -1,0 +1,103 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.section {
+  @include section;
+}
+
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.audience {
+  @include liquid-glass($radius);
+  @include reveal(30px);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 28px 24px;
+  transition: transform 0.4s $ease-spring;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: $text-muted;
+  }
+}
+
+.icon {
+  @include liquid-glass-gold($radius-sm);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+}
+
+.models {
+  display: grid;
+  gap: 20px;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.model {
+  @include liquid-glass($radius-lg);
+  @include reveal(30px);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(28px, 4vw, 40px);
+
+  h3 {
+    font-size: 1.35rem;
+  }
+
+  > p {
+    color: $text-muted;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95rem;
+
+    svg {
+      flex: none;
+      margin-top: 4px;
+      color: $gold;
+    }
+  }
+}
+
+.index {
+  @include gold-text;
+  justify-self: start;
+  font-family: var(--font-display), sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}

@@ -15,7 +15,7 @@ export default function OfferPage() {
 
       <section className={styles.grid}>
         {offer.map((item, i) => (
-          <article key={item.title} className={styles.card}>
+          <article key={item.slug} id={item.slug} className={styles.card}>
             <span className={styles.index}>{String(i + 1).padStart(2, "0")}</span>
             <h2>{item.title}</h2>
             <p>{item.text}</p>

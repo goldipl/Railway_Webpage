@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Icon from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
 import { contact } from "@/data/site";
 import styles from "./page.module.scss";
@@ -17,11 +18,8 @@ export default function ContactPage() {
       <section className={styles.layout}>
         <div className={styles.info}>
           <div className={styles.item}>
-            <span className={styles.icon} aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </svg>
+            <span className={styles.icon}>
+              <Icon name="pin" />
             </span>
             <div>
               <h2>Biuro</h2>
@@ -29,15 +27,12 @@ export default function ContactPage() {
             </div>
           </div>
           <div className={styles.item}>
-            <span className={styles.icon} aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="12" cy="12" r="8.5" />
-                <path d="M12 7.5V12l3 2" strokeLinecap="round" />
-              </svg>
+            <span className={styles.icon}>
+              <Icon name="clock" />
             </span>
             <div>
               <h2>Godziny pracy</h2>
-              <p>Pon.–pt. 8:00–16:00</p>
+              <p>{contact.hours}</p>
             </div>
           </div>
         </div>

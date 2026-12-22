@@ -1,0 +1,86 @@
+@use "../styles/tokens" as *;
+@use "../styles/mixins" as *;
+
+$dot: 52px;
+$gap-mobile: 28px;
+$gap-desktop: 24px;
+
+.steps {
+  @include liquid-glass($radius-lg, rgba(12, 12, 12, 0.35));
+  @include reveal;
+  display: grid;
+  gap: $gap-mobile;
+  padding: clamp(28px, 4vw, 40px);
+  list-style: none;
+
+  @include up($bp-md) {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: $gap-desktop;
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: $dot 1fr;
+  align-items: start;
+  // Bez rozciągania wierszy — tytuły etapów zostają w jednej linii niezależnie od długości opisu
+  align-content: start;
+  gap: 18px;
+
+  @include up($bp-md) {
+    grid-template-columns: none;
+  }
+
+  > div {
+    padding-top: 12px;
+
+    @include up($bp-md) {
+      padding-top: 0;
+    }
+  }
+
+  h3 {
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: $text-muted;
+  }
+
+  // Odcinek toru prowadzący do kolejnego przystanku
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: $dot + 8px;
+    bottom: -$gap-mobile + 8px;
+    left: $dot * 0.5 - 1.5px;
+    width: 3px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(180deg, rgba($gold, 0.7) 0 6px, transparent 6px 12px);
+
+    @include up($bp-md) {
+      top: $dot * 0.5 - 1.5px;
+      bottom: auto;
+      left: $dot + 8px;
+      right: -$gap-desktop + 8px;
+      width: auto;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, rgba($gold, 0.7) 0 6px, transparent 6px 12px);
+    }
+  }
+}
+
+.dot {
+  @include liquid-glass-gold(50%);
+  display: grid;
+  place-items: center;
+  width: $dot;
+  height: $dot;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}

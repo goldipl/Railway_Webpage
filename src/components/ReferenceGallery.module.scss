@@ -17,20 +17,16 @@
   @include liquid-glass($radius);
   display: flex;
   flex-direction: column;
-  width: 100%;
+  height: 100%;
   padding: 10px;
-  border: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: zoom-in;
   transition: transform 0.4s $ease-spring;
 
-  &:hover {
+  &:hover,
+  &:has(.open:focus-visible) {
     transform: translateY(-4px);
 
-    img {
-      transform: scale(1.06);
+    .thumb > :first-child {
+      transform: scale(1.05);
     }
 
     .zoom {
@@ -40,19 +36,41 @@
   }
 }
 
+// Przezroczysty przycisk na całą kartę
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline-offset: 4px;
+    border-radius: $radius;
+  }
+}
+
+// Górna część listu — jak kartka wysunięta z koperty
 .thumb {
   position: relative;
-  display: block;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: $radius - 8px;
+  background: #f4eddc;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
+  > :first-child {
+    transform-origin: top center;
     transition: transform 0.8s $ease-out;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 -48px 40px -36px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
   }
 }
 
@@ -73,18 +91,28 @@
 }
 
 .caption {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: 2px;
   padding: 16px 12px 8px;
 
-  strong {
-    font-weight: 600;
+  h2 {
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
   }
 
-  em {
+  p {
     font-size: 0.92rem;
     color: $text-muted;
   }
+}
+
+.meta {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $gold;
 }
 
 .dialog {
@@ -110,15 +138,9 @@
 
 .figure {
   @include liquid-glass($radius-lg, rgba(20, 20, 20, 0.55));
+  // Szerokość wyznacza kartka, a długi podpis się zawija
+  width: min-content;
   padding: 12px;
-
-  img {
-    width: 100%;
-    height: auto;
-    max-height: calc(92dvh - 90px);
-    object-fit: contain;
-    border-radius: $radius-lg - 12px;
-  }
 
   figcaption {
     padding: 14px 8px 4px;
@@ -128,6 +150,17 @@
       color: $text;
     }
   }
+}
+
+// Kartka mieści się w oknie w całości; na wąskich ekranach tekst ma minimalną
+// czytelną wielkość, a list przewija się w pionie.
+.scroller {
+  width: max(min(86vw, 640px, calc((92dvh - 110px) / 1.414)), min(86vw, 380px));
+  max-height: calc(92dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: $radius-lg - 12px;
+  scrollbar-width: thin;
 }
 
 .close {

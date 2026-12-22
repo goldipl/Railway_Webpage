@@ -19,6 +19,12 @@
   padding-inline: $gutter;
 }
 
+// Sekcja podstrony — szerokość kontenera i pionowy odstęp między blokami
+@mixin section {
+  @include container;
+  padding-block: clamp(32px, 6vw, 64px);
+}
+
 // Liquid glass: rozmycie + nasycenie tła, światło na krawędzi (rim light)
 // i miękki refleks u góry. Krawędź rysuje ::before z maską, więc działa
 // z dowolnym border-radius.

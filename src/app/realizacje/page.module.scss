@@ -1,0 +1,211 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+// Wyróżniona realizacja — zdjęcie z nachodzącą szklaną kartą
+.featured {
+  @include container;
+  display: grid;
+  align-items: center;
+  gap: 24px;
+
+  @include up($bp-md) {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.featuredMedia {
+  @include reveal;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: $radius-lg;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+      inset 0 0 60px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+  }
+}
+
+.badge {
+  @include liquid-glass-gold($radius-pill);
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featuredBody {
+  @include liquid-glass($radius-lg);
+  @include reveal(60px);
+  display: grid;
+  gap: 14px;
+  padding: clamp(28px, 5vw, 44px);
+
+  @include up($bp-md) {
+    z-index: 1;
+    margin-left: -72px;
+  }
+
+  h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  }
+}
+
+.meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $gold;
+}
+
+.client {
+  font-size: 0.92rem;
+  color: $text-faint;
+}
+
+.summary {
+  color: $text-muted;
+}
+
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+
+  li {
+    padding: 3px 12px;
+    border-radius: $radius-pill;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $text-faint;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .on {
+    color: $gold-light;
+    background: rgba($gold, 0.12);
+    box-shadow: inset 0 0 0 1px rgba($gold, 0.45);
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  dd {
+    @include gold-text;
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  dt {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: $text-muted;
+  }
+}
+
+// Siatka pozostałych realizacji
+.section {
+  @include section;
+  padding-top: clamp(56px, 9vw, 96px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  list-style: none;
+}
+
+.item {
+  @include reveal(30px);
+}
+
+.card {
+  @include liquid-glass($radius);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  transition: transform 0.4s $ease-spring;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+// Schematyczna mapa na „kartograficznej” siatce
+.map {
+  position: relative;
+  aspect-ratio: 5 / 3;
+  padding: 16px;
+  border-radius: $radius - 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(80% 90% at 70% 30%, rgba($gold, 0.12), transparent 70%),
+    rgba(5, 5, 5, 0.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.years {
+  @include liquid-glass($radius-pill, $glass-fill-strong, 10px);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 14px 14px;
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .summary {
+    font-size: 0.95rem;
+  }
+}

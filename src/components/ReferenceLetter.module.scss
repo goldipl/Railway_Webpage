@@ -1,0 +1,187 @@
+// List referencyjny na kartce A4. Wszystkie wymiary w em / cqi, więc kartka
+// skaluje się razem z kontenerem — od miniatury w siatce po podgląd w oknie.
+
+$ink: #1d1a14;
+$ink-soft: #3b362c;
+$ink-muted: #7a7262;
+
+.paper {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1.414;
+  padding: 9cqi 10cqi 6cqi;
+  font-family: var(--font-body), sans-serif;
+  font-size: 2.3cqi;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-align: left;
+  color: $ink-soft;
+  background:
+    radial-gradient(140% 70% at 0% 0%, rgba(255, 255, 255, 0.85), transparent 60%),
+    linear-gradient(180deg, #fdfaf3 0%, #f4eddc 100%);
+}
+
+// Miniatura zachowuje proporcje kartki; podgląd rośnie, gdy tekst się nie mieści
+.thumb .letter {
+  overflow: hidden;
+}
+
+.full .letter {
+  font-size: max(12px, 2.3cqi);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-bottom: 1.2em;
+  border-bottom: 0.18em solid var(--brand);
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: inset 0 -0.25em 0.5em rgba(0, 0, 0, 0.18);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: 0.7em;
+}
+
+.pill {
+  width: 4.8em;
+  border-radius: 999px;
+}
+
+.diamond {
+  border-radius: 0.5em;
+  transform: rotate(45deg) scale(0.84);
+
+  span {
+    transform: rotate(-45deg);
+  }
+}
+
+.org {
+  display: grid;
+  gap: 0.15em;
+  line-height: 1.2;
+
+  strong {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $ink;
+  }
+
+  span {
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $ink-muted;
+  }
+}
+
+.date {
+  margin-top: 2em;
+  text-align: right;
+  color: $ink-muted;
+}
+
+.title {
+  margin: 1.4em 0 0.9em;
+  // Odstępy liter przesuwają napis w lewo — padding wyrównuje środek
+  padding-left: 0.34em;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.6em;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-align: center;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+.subject {
+  margin-bottom: 1.3em;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.body {
+  display: grid;
+  gap: 0.9em;
+
+  p {
+    text-align: justify;
+    text-indent: 1.6em;
+    hyphens: auto;
+  }
+}
+
+// W wąskim podglądzie (telefon) justowanie robi dziury między słowami
+@container (max-width: 480px) {
+  .full .body p {
+    text-align: left;
+  }
+}
+
+.closing {
+  align-self: flex-end;
+  min-width: 42%;
+  margin-top: auto;
+  padding-top: 2em;
+  text-align: center;
+}
+
+.signature {
+  margin: 0.2em 0 0;
+  font-family: var(--font-accent), serif;
+  font-size: 2.1em;
+  font-style: italic;
+  line-height: 1.1;
+  color: #1f3f8f;
+  transform: rotate(-4deg);
+}
+
+.name {
+  padding-top: 0.3em;
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  color: $ink;
+}
+
+.role {
+  font-size: 0.85em;
+  color: $ink-muted;
+}
+
+.foot {
+  margin-top: 2em;
+  padding-top: 0.9em;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #8d8573;
+}

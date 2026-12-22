@@ -3,11 +3,13 @@
 
 .wrap {
   @include container;
-  max-width: 760px;
+  max-width: 860px;
+  padding-block: clamp(40px, 7vw, 72px) 0;
 }
 
 .panel {
-  @include liquid-glass($radius-lg);
+  @include liquid-glass($radius-lg, rgba(255, 190, 46, 0.06));
+  @include reveal;
   display: grid;
   justify-items: center;
   gap: 18px;
@@ -16,16 +18,24 @@
   text-align: center;
 
   h2 {
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
   }
 
   p {
-    max-width: 460px;
+    max-width: 520px;
     color: $text-muted;
   }
 }
 
-// Przesuwające się podkłady kolejowe — animowany pasek postępu prac
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+// Przesuwające się podkłady kolejowe
 .rail {
   width: min(100%, 320px);
   height: 10px;
