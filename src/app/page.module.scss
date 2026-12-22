@@ -82,11 +82,22 @@ $route-cycle: 7s;
   }
 }
 
+// Gradient z background-clip: text maluje tylko wewnątrz boxu, więc dolny padding
+// robi miejsce na wydłużenia kursywy (j, p, y); ujemny margines na linii oddaje tę
+// przestrzeń, żeby odstęp do leadu się nie zmienił. Overflow linii nadal obejmuje padding.
+$accent-scale: 1.14;
+$accent-descender: 0.24em;
+
+.accent {
+  margin-bottom: -$accent-descender * $accent-scale;
+}
+
 .accent > span {
   @include gold-text;
   padding-right: 0.08em;
+  padding-bottom: $accent-descender;
   font-family: var(--font-accent), serif;
-  font-size: 1.14em;
+  font-size: $accent-scale * 1em;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;

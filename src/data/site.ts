@@ -44,6 +44,6 @@ export const references = Array.from({ length: 9 }, (_, i) => ({
 }));
 
 export const contact = {
-  address: "ul. Kosmatki 8, Warszawa",
-  mapQuery: "kosmatki 8, warszawa",
+  address: "ul. Chmielna 22, Warszawa",
+  mapQuery: "Chmielna 22, Warszawa",
 };
